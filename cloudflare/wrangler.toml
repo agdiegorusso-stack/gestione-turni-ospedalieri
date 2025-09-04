@@ -1,0 +1,48 @@
+#:schema node_modules/wrangler/config-schema.json
+name = "gestione-turni-ospedalieri"
+compatibility_date = "2024-11-21"
+compatibility_flags = ["nodejs_compat"]
+main = "worker/dist/index.js"
+
+# D1 Database bindings
+[[d1_databases]]
+binding = "DB"
+database_name = "gestione-turni-ospedalieri-db"
+database_id = "fe09c040-b599-4090-9dee-7f9a6dd80964"
+
+# Environment variables for production
+[env.production]
+name = "gestione-turni-ospedalieri-prod"
+[[env.production.d1_databases]]
+binding = "DB"
+database_name = "gestione-turni-ospedalieri-db-prod"
+database_id = "fe09c040-b599-4090-9dee-7f9a6dd80964"
+
+# Environment variables for staging
+[env.staging]
+name = "gestione-turni-ospedalieri-staging"
+[[env.staging.d1_databases]]
+binding = "DB"
+database_name = "gestione-turni-db-staging"
+database_id = "" # Will be populated after creating the staging D1 database
+
+# Development configuration
+[dev]
+port = 8787
+local_protocol = "http"
+
+# Build configuration for TypeScript
+[build]
+command = "cd worker && npm run build"
+
+# Limits and settings (CPU limits not available on Free plan)
+
+# CORS settings for frontend integration
+[vars]
+CORS_ORIGIN = "https://7b60f0d7.gestione-turni-ospedalieri.pages.dev"
+JWT_SECRET = "your-jwt-secret-here" # Change this in production
+BCRYPT_ROUNDS = "10"
+
+# Security headers
+[placement]
+mode = "smart"

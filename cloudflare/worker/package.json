@@ -1,0 +1,49 @@
+{
+  "name": "gestione-turni-worker",
+  "version": "1.0.0",
+  "description": "Cloudflare Worker API for Hospital Shift Management System",
+  "main": "src/index.ts",
+  "scripts": {
+    "build": "esbuild src/index.ts --bundle --outfile=dist/index.js --format=esm --platform=browser --target=esnext --external:cloudflare:*",
+    "dev": "wrangler dev",
+    "deploy": "wrangler deploy",
+    "deploy:staging": "wrangler deploy --env staging",
+    "deploy:production": "wrangler deploy --env production",
+    "db:init": "wrangler d1 execute gestione-turni-db --file=../database/schema.sql",
+    "db:init:staging": "wrangler d1 execute gestione-turni-db-staging --file=../database/schema.sql",
+    "db:init:production": "wrangler d1 execute gestione-turni-db-prod --file=../database/schema.sql",
+    "db:seed": "wrangler d1 execute gestione-turni-db --file=../database/seed.sql",
+    "db:seed:staging": "wrangler d1 execute gestione-turni-db-staging --file=../database/seed.sql",
+    "db:seed:production": "wrangler d1 execute gestione-turni-db-prod --file=../database/seed.sql",
+    "db:migrate": "wrangler d1 execute gestione-turni-db --file=../database/migrations/",
+    "type-check": "tsc --noEmit",
+    "lint": "eslint src/**/*.ts",
+    "test": "vitest"
+  },
+  "keywords": [
+    "cloudflare-workers",
+    "hospital-management",
+    "shift-scheduling",
+    "d1-database",
+    "typescript"
+  ],
+  "author": "",
+  "license": "ISC",
+  "devDependencies": {
+    "@cloudflare/workers-types": "^4.20241127.0",
+    "@types/bcryptjs": "^2.4.6",
+    "@types/jsonwebtoken": "^9.0.7",
+    "@types/node": "^22.9.3",
+    "@typescript-eslint/eslint-plugin": "^8.15.0",
+    "@typescript-eslint/parser": "^8.15.0",
+    "esbuild": "^0.24.0",
+    "eslint": "^9.15.0",
+    "typescript": "^5.6.3",
+    "vitest": "^2.1.5",
+    "wrangler": "^3.94.0"
+  },
+  "dependencies": {
+    "bcryptjs": "^2.4.3",
+    "jsonwebtoken": "^9.0.2"
+  }
+}

@@ -1,0 +1,8 @@
+# Cloudflare Pages redirects and rewrites for Single Page Application
+# This ensures that all routes are handled by the React application
+
+# API requests should go to the Worker
+/api/* https://gestione-turni-ospedalieri.your-subdomain.workers.dev/api/:splat 200
+
+# All other requests should serve the React app (SPA routing)
+/* /index.html 200

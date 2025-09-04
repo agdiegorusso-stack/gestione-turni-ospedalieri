@@ -1,0 +1,50 @@
+#:schema node_modules/wrangler/config-schema.json
+name = "gestione-turni-ospedalieri"
+compatibility_date = "2024-11-21"
+compatibility_flags = ["nodejs_compat"]
+main = "cloudflare/worker/src/index.ts"
+
+# D1 Database bindings
+[[d1_databases]]
+binding = "DB"
+database_name = "gestione-turni-db"
+database_id = "" # Will be populated after creating the D1 database
+
+# Environment variables for production
+[env.production]
+name = "gestione-turni-ospedalieri-prod"
+[[env.production.d1_databases]]
+binding = "DB"
+database_name = "gestione-turni-db-prod"
+database_id = "" # Will be populated after creating the production D1 database
+
+# Environment variables for staging
+[env.staging]
+name = "gestione-turni-ospedalieri-staging"
+[[env.staging.d1_databases]]
+binding = "DB"
+database_name = "gestione-turni-db-staging"
+database_id = "" # Will be populated after creating the staging D1 database
+
+# Development configuration
+[dev]
+port = 8787
+local_protocol = "http"
+
+# Build configuration for TypeScript
+[build]
+command = "npm run build"
+
+# Limits and settings
+[limits]
+cpu_ms = 100
+
+# CORS settings for frontend integration
+[vars]
+CORS_ORIGIN = "https://your-frontend-domain.pages.dev"
+JWT_SECRET = "your-jwt-secret-here" # Change this in production
+BCRYPT_ROUNDS = "10"
+
+# Security headers
+[placement]
+mode = "smart"
